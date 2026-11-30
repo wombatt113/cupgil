@@ -209,8 +209,8 @@ function routesFrom(p){
 }
 
 /* ---------- GPS 보정 (지도 좌표 ↔ 위도·경도) ---------- */
-const DEFAULT_CAL=[]; /* 현장에서 보정한 점을 여기 넣으면 모두에게 적용돼요: [{x,y,lat,lng,name}] */
-let CAL=DEFAULT_CAL.slice();try{const c=JSON.parse(localStorage.getItem('cuk-cup-cal')||'null');if(Array.isArray(c))CAL=c}catch(e){}
+const DEFAULT_CAL=[{x:350,y:803,lat:37.4859375,lng:126.8048125,name:"정문"},{x:641,y:159,lat:37.4866125,lng:126.7987344,name:"후문"},{x:828,y:341,lat:37.4880125,lng:126.7994844,name:"콘서트홀 입구"}]; /* 현장에서 보정한 점을 여기 넣으면 모두에게 적용돼요: [{x,y,lat,lng,name}] */
+let CAL=DEFAULT_CAL.slice();try{const c=JSON.parse(localStorage.getItem('cuk-cup-cal-v2')||'null');if(Array.isArray(c)&&c.length>=2)CAL=c}catch(e){}
 let TF=null;
 function fit(){TF=null;if(CAL.length<2)return;const lat0=CAL[0].lat,lng0=CAL[0].lng,kx=111320*Math.cos(lat0*Math.PI/180),ky=110540;
   const W=CAL.map(c=>[(c.lng-lng0)*kx,(c.lat-lat0)*ky]),P=CAL.map(c=>[c.x,-c.y]),n=CAL.length;
@@ -341,7 +341,7 @@ function openCal(){
   $('cClose').onclick=()=>$('sheet').classList.remove('open');
   s.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{CAL.splice(+b.dataset.del,1);saveCal();openCal()});
 }
-function saveCal(){try{localStorage.setItem('cuk-cup-cal',JSON.stringify(CAL))}catch(e){}fit();renderSide()}
+function saveCal(){try{localStorage.setItem('cuk-cup-cal-v2',JSON.stringify(CAL))}catch(e){}fit();renderSide()}
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').classList.remove('open');setMode('')}});
 
